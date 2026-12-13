@@ -57,9 +57,11 @@ CHANNEL_ID = env_int("CHANNEL_ID", 0)  # число вида -1001234567890
 ADMIN_ID = env_int("ADMIN_ID", 0)  # ваш Telegram ID
 PRICE_STARS = env_int("PRICE_STARS", 2000)
 DB_PATH = os.getenv("DB_PATH", "/data/bot.db")
-DESCRIPTION = os.getenv(
-    "DESCRIPTION",
-    "Доступ в приватный канал.\nОплата один раз, доступ навсегда.",
+DESCRIPTION = os.getenv("DESCRIPTION", "").replace("\\n", "\n").strip() or (
+    "💋Моя Приватка 18+\n\n"
+    f"🔐 Приватный канал — {PRICE_STARS} ⭐\n\n"
+    "Доступ к каналу оплачивается один раз и не имеет срока окончания. "
+    "Чаевые не дают доступ к каналу."
 )
 SUPPORT_TEXT = os.getenv(
     "SUPPORT_TEXT",
